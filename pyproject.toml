@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rknn-toolkit-py"
+version = "0.1.0"
+description = "瑞芯微 NPU 的 ONNX → RKNN 转换、推理与模型诊断工具集"
+requires-python = ">=3.8"
+dependencies = [
+    "numpy>=1.21",
+    "opencv-python>=4.5",
+    "PyYAML",
+    "onnxruntime>=1.16",   # 精度对比（基础安装）
+]
+
+# rknn 包（rknn-toolkit / rknn-toolkit2 / rknn3-toolkit）不在 PyPI，
+# 需从 Rockchip 官方 GitHub 下载 whl 安装，故用三个 extra 区分版本（值留空作提示）：
+#   rknn1 → rknn-toolkit（1.x，rv1126/rv1109）
+#   rknn2 → rknn-toolkit2（2.x，rk3588/rk3576/rk356x）
+#   rknn3 → rknn3-toolkit（3.x，RK1828/RK3572）
+# 实际安装：pip install rknn_toolkit2-xxx.whl（或对应版本的 whl）
+[project.optional-dependencies]
+rknn1 = []
+rknn2 = []
+rknn3 = []
+
+[tool.setuptools.packages.find]
+include = ["rknn_toolkit*"]

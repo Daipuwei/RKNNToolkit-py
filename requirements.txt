@@ -1,0 +1,9 @@
+# ============ 基础依赖 ============
+numpy>=1.21
+opencv-python>=4.5
+PyYAML
+onnxruntime>=1.16          # 精度对比（analyze --use_compare）
+# ============ RKNN Toolkit（三选一，从 Rockchip 官方 GitHub 下载 whl，不在 PyPI）============
+# 1.x（rv1126/rv1109）        ：rknn-toolkit   https://github.com/airockchip/rknn-toolkit
+# 2.x（rk3588/rk3576/rk356x） ：rknn-toolkit2  https://github.com/airockchip/rknn-toolkit2
+# 3.x（RK1828/RK3572）        ：rknn3-toolkit  https://github.com/airockchip/rknn3-toolkit
