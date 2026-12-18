@@ -147,7 +147,7 @@ bash tools/onnx2rknn_multi_precision.sh \
     --platform rk3576 \
     --quantize_modes "fp16 int8 int16 int4" \
     --quantized_algorithms "normal kl_divergence mmse" \
-    --quantized_dataset_txt_path ./dataset_200.txt
+    --dataset_txt ./dataset_200.txt
 ```
 
 > 运行前先激活对应 RKNN 环境（如 `conda activate rknn-toolkit2-2.3.2`）。

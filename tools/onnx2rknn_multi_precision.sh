@@ -87,6 +87,9 @@ fi
 # 项目根目录
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
+# 把项目根加入 PYTHONPATH：convert/probe 用绝对路径调用 tools/onnx2rknn.py，
+# 其 `import rknn_toolkit` 依赖项目根在 sys.path 中（否则报 ModuleNotFoundError: rknn_toolkit）
+export PYTHONPATH="$PROJECT_DIR${PYTHONPATH:+:$PYTHONPATH}"
 
 # 二次兜底：过滤掉当前平台不支持的 quantized_dtype（平台×dtype 映射表实测），
 # 排除不合理选项，避免批量跑时因某个不支持的 dtype 中断整个流程。
